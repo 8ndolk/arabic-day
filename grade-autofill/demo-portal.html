@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><title>صفحة تجريبية — رصد الدرجات</title>
+<style>
+body{font-family:Tahoma,sans-serif;background:#f4f6f8;margin:0;padding:24px}
+h1{font-size:20px;color:#0f6b5c}
+table{border-collapse:collapse;background:#fff;width:100%;max-width:900px}
+th,td{border:1px solid #d5dbe3;padding:6px 8px;text-align:right;font-size:14px}
+th{background:#0f6b5c;color:#fff}
+input{width:70px;padding:4px;text-align:center}
+select{padding:3px}
+button{margin-top:12px;padding:8px 18px;background:#0f6b5c;color:#fff;border:0;border-radius:6px;cursor:pointer}
+.note{color:#666;font-size:13px}
+</style></head>
+<body>
+<h1>صفحة تجريبية تحاكي شاشة رصد الدرجات</h1>
+<p class="note">جرّب الأداة هنا أولًا قبل استخدامها في البوابة الحقيقية. الأسماء والأرقام وهمية.</p>
+<table id="grades">
+<thead><tr><th>م</th><th>رقم الهوية</th><th>اسم الطالب</th><th>المشاركة</th><th>الواجبات</th><th>الاختبار القصير</th><th>الاختبار النهائي</th><th>الحالة</th></tr></thead>
+<tbody></tbody>
+</table>
+<button type="button" onclick="alert('تم الحفظ (تجريبي)')">حفظ</button>
+<script>
+var students=[['1000000001','أحمد محمد العتيبي'],['1000000002','عبد الله سالم القحطاني'],['1000000003','فاطمة علي الزهراني'],['1000000004','نورة خالد الشهري'],['1000000005','يوسف إبراهيم الحربي'],['1000000006','سارة عبدالرحمن الغامدي'],['1000000007','محمد بن فهد الدوسري'],['1000000008','ريم ناصر المطيري']];
+var tb=document.querySelector('#grades tbody');
+students.forEach(function(s,i){
+  var tr=document.createElement('tr');
+  tr.innerHTML='<td>'+(i+1)+'</td><td>'+s[0]+'</td><td>'+s[1]+'</td>'+
+  '<td><input type="number" min="0" max="10" name="part'+i+'"></td>'+
+  '<td><input type="number" min="0" max="10" name="hw'+i+'"></td>'+
+  '<td><input type="number" min="0" max="20" name="quiz'+i+'"></td>'+
+  '<td><input type="number" min="0" max="60" name="final'+i+'"></td>'+
+  '<td><select name="st'+i+'"><option value="">--</option><option value="P">حاضر</option><option value="A">غائب</option><option value="E">معذور</option></select></td>';
+  tb.appendChild(tr);
+});
+// محاكاة بوابة تتابع التغييرات
+document.addEventListener('change',function(e){ if(e.target.matches('input,select')) e.target.style.background='#eef9f1'; });
+</script>
+</body></html>

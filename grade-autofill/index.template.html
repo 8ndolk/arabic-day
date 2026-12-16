@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أداة تعبئة الدرجات تلقائيًا من إكسل</title>
+<style>
+:root{--g:#0f6b5c;--g2:#e8f1ef;--ink:#1d2433;--soft:#5b6577;--line:#dde3ea}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f8;color:var(--ink);font:16px/1.8 Tahoma,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:860px;margin:auto;padding:28px 18px 60px}
+header{background:var(--g);color:#fff;border-radius:16px;padding:26px 24px;margin-bottom:22px}
+header h1{margin:0 0 6px;font-size:26px}header p{margin:0;opacity:.9}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:16px}
+.card h2{margin:0 0 10px;font-size:19px;color:var(--g)}
+ol{padding-inline-start:22px;margin:0}li{margin:6px 0}
+.bm{display:inline-block;background:#f59e0b;color:#1d2433;font-weight:bold;text-decoration:none;padding:12px 22px;border-radius:10px;border:2px dashed #b45309;cursor:grab;font-size:17px}
+.btn{background:var(--g);color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:bold;cursor:pointer}
+.btn.sec{background:var(--g2);color:var(--g)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.tip{background:#fff8e6;border:1px solid #f3d48a;border-radius:10px;padding:10px 14px;font-size:14px}
+.ok{background:#ecfdf3;border-color:#a7e3bd}
+kbd{background:#eef1f5;border:1px solid #ccd3dc;border-radius:5px;padding:0 6px;font-size:13px;direction:ltr;display:inline-block}
+small{color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}td,th{border:1px solid var(--line);padding:5px 8px}th{background:var(--g2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>📋 أداة تعبئة درجات الطلاب تلقائيًا</h1>
+  <p>انسخ الدرجات من ملف إكسل، والأداة تكتبها في خانات صفحة الرصد في البوابة التعليمية بالضغط على زر واحد.</p>
+</header>
+
+<div class="card">
+  <h2>١) التثبيت (مرة واحدة فقط)</h2>
+  <ol>
+    <li>أظهر شريط الإشارات المرجعية في المتصفح: <kbd>Ctrl + Shift + B</kbd> (في الماك <kbd>⌘ + Shift + B</kbd>).</li>
+    <li><b>اسحب</b> الزر البرتقالي التالي وأفلته في شريط الإشارات المرجعية:</li>
+  </ol>
+  <div class="row"><a class="bm" id="bm" href="#" title="اسحبني إلى شريط الإشارات المرجعية">📋 تعبئة الدرجات</a> <small>← اسحبه، لا تضغط عليه هنا</small></div>
+  <div class="tip">لم ينجح السحب؟ اضغط بالزر الأيمن على شريط الإشارات ← «إضافة صفحة» / «Add page»، واكتب الاسم «تعبئة الدرجات»، وفي خانة الرابط (URL) الصق الكود بعد الضغط على هذا الزر:
+    <div class="row"><button class="btn sec" id="copyBm">نسخ رابط الإشارة المرجعية</button><span id="copyBmMsg"></span></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>٢) تجهيز ملف إكسل</h2>
+  <p>يكفي أن يحتوي الملف على عمود يعرّف الطالب (<b>الاسم</b> أو <b>رقم الهوية</b>) وأعمدة الدرجات، مثل:</p>
+  <table><tr><th>اسم الطالب</th><th>المشاركة</th><th>الواجبات</th><th>الاختبار القصير</th><th>الاختبار النهائي</th></tr>
+  <tr><td>أحمد محمد العتيبي</td><td>9</td><td>10</td><td>18</td><td>55</td></tr>
+  <tr><td>فاطمة علي الزهراني</td><td>10</td><td>10</td><td>20</td><td>60</td></tr></table>
+  <p><small>لا يشترط أن يكون ترتيب الطلاب مثل البوابة، ولا أن تكون كتابة الاسم مطابقة حرفيًا (أ/ا، ة/ه، ى/ي، «عبد الله»/«عبدالله»، «بن»، والأرقام العربية ٠-٩ كلها تُعالج تلقائيًا). المطابقة برقم الهوية هي الأدق.</small></p>
+</div>
+
+<div class="card">
+  <h2>٣) طريقة الاستخدام</h2>
+  <ol>
+    <li>ادخل البوابة وافتح <b>صفحة رصد الدرجات</b> للفصل والمادة المطلوبة.</li>
+    <li>اضغط الإشارة المرجعية <b>«📋 تعبئة الدرجات»</b> فتظهر لوحة الأداة فوق الصفحة.</li>
+    <li>في إكسل حدّد عمود الاسم وأعمدة الدرجات مع صف العناوين، ثم <kbd>Ctrl + C</kbd>، والصق في اللوحة <kbd>Ctrl + V</kbd>.</li>
+    <li>اختر طريقة المطابقة (الاسم أو رقم الهوية)، ثم اربط كل خانة في البوابة بالعمود المقابل من إكسل (تُربط تلقائيًا إذا تشابهت العناوين، وتُحفظ للمرة القادمة).</li>
+    <li>اضغط <b>«معاينة»</b>: الصفوف المطابقة تتلون بالأخضر، والصفوف التي ليس لها بيانات بالبرتقالي.</li>
+    <li>اضغط <b>«تعبئة الدرجات»</b>، راجع النتيجة، ثم اضغط زر <b>الحفظ</b> في البوابة بنفسك.</li>
+  </ol>
+  <div class="tip ok">✔ إذا كانت البوابة تعرض الطلاب على عدة صفحات: افتح كل صفحة واضغط «تعبئة الدرجات» مرة أخرى، فالأداة تطابق الطلاب الظاهرين فقط، وتحتفظ بالبيانات الملصوقة طالما التبويب مفتوح.</div>
+</div>
+
+<div class="card">
+  <h2>جرّبها الآن بلا مخاطرة</h2>
+  <p>افتح <a href="demo-portal.html" target="_blank">الصفحة التجريبية</a> (تحاكي شاشة رصد)، ثم اضغط الإشارة المرجعية والصق البيانات من <a href="sample-grades.tsv" target="_blank">ملف المثال</a> أو اضغط:</p>
+  <div class="row"><button class="btn sec" id="copySample">نسخ بيانات المثال</button><span id="copySampleMsg"></span></div>
+</div>
+
+<div class="card">
+  <h2>حلول المشاكل</h2>
+  <ul>
+    <li><b>الإشارة المرجعية لا تفعل شيئًا:</b> افتح أدوات المطور <kbd>F12</kbd> ← تبويب <b>Console</b>، والصق الكود التالي واضغط Enter (قد يطلب منك المتصفح كتابة <kbd>allow pasting</kbd> أولًا):
+      <div class="row"><button class="btn sec" id="copyCode">نسخ كود الـ Console</button><span id="copyCodeMsg"></span></div></li>
+    <li><b>«لم أجد جدول درجات»:</b> تأكد أن خانات الدرجات ظاهرة وقابلة للكتابة (بعض البوابات تتطلب الضغط على «تعديل» أو «رصد» أولًا)، ثم اضغط «قراءة صفحة البوابة».</li>
+    <li><b>الدرجات تظهر ثم تُمسح أو لا تُحفظ:</b> جرّب زيادة «التأخير بين كل خانة» إلى 200، أو ألغِ خيار «إطلاق حدث التغيير» إذا كانت الصفحة تُعاد تحميلها بعد كل خانة.</li>
+    <li><b>تشابه أسماء:</b> استخدم المطابقة برقم الهوية.</li>
+    <li><b>الخانة قائمة منسدلة</b> (مثل: حاضر/غائب أو التقدير): اكتب في إكسل النص الظاهر في القائمة نفسه.</li>
+  </ul>
+  <div class="tip">🔒 الأداة تعمل داخل متصفحك فقط، ولا ترسل أي بيانات لأي جهة، ولا تضغط زر الحفظ عنك. أنت المسؤول عن مراجعة الدرجات قبل اعتمادها، وتأكد أن استخدام أدوات المساعدة مسموح في بوابتك.</div>
+</div>
+</div>
+<script>
+var CODE = /*__CODE__*/"";
+var BOOKMARKLET = 'javascript:' + encodeURIComponent(CODE);
+document.getElementById('bm').href = BOOKMARKLET;
+document.getElementById('bm').addEventListener('click', function (e) { e.preventDefault(); alert('اسحب هذا الزر إلى شريط الإشارات المرجعية، ثم استخدمه من داخل صفحة رصد الدرجات.'); });
+function copy(text, msgId) {
+  var done = function () { var m = document.getElementById(msgId); m.textContent = '✔ تم النسخ'; setTimeout(function () { m.textContent = ''; }, 2500); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  function fallback() { var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); }
+}
+document.getElementById('copyBm').onclick = function () { copy(BOOKMARKLET, 'copyBmMsg'); };
+document.getElementById('copyCode').onclick = function () { copy(CODE, 'copyCodeMsg'); };
+document.getElementById('copySample').onclick = function () { copy(SAMPLE, 'copySampleMsg'); };
+var SAMPLE = /*__SAMPLE__*/"";
+</script>
+</body>
+</html>
